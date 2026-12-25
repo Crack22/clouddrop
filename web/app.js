@@ -72,4 +72,13 @@ $("upload").addEventListener("click", async () => {
   }
 });
 
+// 单文件上限从后端配置读取，改配置页面自动跟随；接口失败时兜底 25 MB。
+fetch("/api/health")
+  .then((r) => r.json())
+  .then((d) => {
+    const mb = Number(d && d.max_file_size_mb);
+    $("limit").textContent = "单文件上限 " + (mb > 0 ? mb : 25) + " MB";
+  })
+  .catch(() => { $("limit").textContent = "单文件上限 25 MB"; });
+
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");
