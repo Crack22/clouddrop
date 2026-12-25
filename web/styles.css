@@ -1,0 +1,23 @@
+:root { color-scheme: light dark; --gold: #c9a86a; --bg: #111; --card: #1b1b1b; --text: #f2f2f2; --muted: #a8a8a8; --border: #333; }
+@media (prefers-color-scheme: light) { :root { --bg: #f7f5f0; --card: #fff; --text: #1c1c1c; --muted: #666; --border: #ddd; } }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); }
+main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 26px; letter-spacing: .04em; } h1 .gold { color: var(--gold); }
+.sub { color: var(--muted); margin-top: -8px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-top: 16px; }
+#dropzone { border: 1.5px dashed var(--border); border-radius: 12px; padding: 28px 12px; text-align: center; color: var(--muted); cursor: pointer; }
+#dropzone.over { border-color: var(--gold); color: var(--gold); }
+textarea, input, select { width: 100%; padding: 10px; margin-top: 8px; border: 1px solid var(--border); border-radius: 8px; background: transparent; color: var(--text); font-size: 15px; }
+label { display: block; margin-top: 14px; font-size: 14px; color: var(--muted); }
+.row { display: flex; gap: 12px; } .row > * { flex: 1; }
+.check { display: flex; align-items: center; gap: 8px; } .check input { width: auto; }
+button { margin-top: 18px; width: 100%; padding: 12px; border: 0; border-radius: 10px; background: var(--gold); color: #111; font-size: 16px; font-weight: 600; cursor: pointer; }
+button.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+.result { word-break: break-all; } .result a { color: var(--gold); }
+.error { color: #e0655f; } .muted { color: var(--muted); font-size: 13px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+td, th { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; word-break: break-all; }
+td button { margin: 0; padding: 4px 10px; font-size: 13px; width: auto; }
+footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; }
+footer a { color: var(--muted); }
