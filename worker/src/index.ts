@@ -20,7 +20,14 @@ export default {
 
     try {
       // 健康检查
-      if (path === "/api/health") return json({ ok: true, service: "clouddrop" });
+      if (path === "/api/health") {
+        const maxMb = Number(env.MAX_FILE_SIZE_MB ?? "25");
+        return json({
+          ok: true,
+          service: "clouddrop",
+          max_file_size_mb: Number.isFinite(maxMb) && maxMb > 0 ? maxMb : 25,
+        });
+      }
 
       // 上传
       if (path === "/api/upload" && method === "POST") return handleUpload(request, env);
