@@ -24,7 +24,7 @@ bucket_name = "clouddrop-files"
 binding = "DB"
 database_name = "clouddrop-db"
 # 部署前用 `wrangler d1 create clouddrop-db` 创建后，把输出的 database_id 填到这里
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "b9c6a4b5-ad05-487d-b068-a9dd92f5220b"
 migrations_dir = "migrations"
 
 # 每小时清理过期对象与记录
