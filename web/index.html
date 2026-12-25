@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudDrop · 云端暂存箱</title>
+<meta name="description" content="带密码、过期、次数限制、阅后即焚的一次性文件中转">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#111111">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main>
+  <h1>Cloud<span class="gold">Drop</span> · 云端暂存箱</h1>
+  <p class="sub">拖文件或粘贴文本，得到一条会自己消失的短链。</p>
+  <div class="card">
+    <div id="dropzone">把文件拖到这里，或点这里选择文件<input id="file" type="file" hidden></div>
+    <p id="filename" class="muted"></p>
+    <label>或粘贴文本<textarea id="text" rows="4" placeholder="粘贴要分享的文本（与文件二选一）"></textarea></label>
+    <div class="row">
+      <label>过期时间
+        <select id="ttl">
+          <option value="1h">1 小时</option>
+          <option value="1d" selected>1 天</option>
+          <option value="7d">7 天</option>
+          <option value="30d">30 天</option>
+        </select>
+      </label>
+      <label>最大下载次数（空=不限）<input id="max" type="number" min="1" placeholder="不限"></label>
+    </div>
+    <label>密码（可选）<input id="password" type="password" autocomplete="new-password" placeholder="留空则无密码"></label>
+    <label class="check"><input id="burn" type="checkbox">阅后即焚（首次下载后删除）</label>
+    <button id="upload">生成短链</button>
+    <p id="msg"></p>
+    <div id="result" class="result"></div>
+  </div>
+  <footer>CloudDrop by 許諾 · <a href="/admin.html">管理后台</a></footer>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
