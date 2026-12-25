@@ -5,3 +5,4 @@ worker/.dev.vars
 *.log
 __pycache__/
 .DS_Store
+.admin-token
